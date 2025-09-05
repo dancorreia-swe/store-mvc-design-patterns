@@ -34,10 +34,11 @@ public class OrderRepository implements Repository {
             Item auto = new Item();
             auto.setId("AUTO-ITEM");
             auto.setDescription("Gerado no repository como fallback");
-            o.getItems().add(auto);
+            o.addItem(auto);
         }
 
         connection.execute("INSERT order(id,customer,items) VALUES(...)");
+        connection.execute("COMMIT;");
         ORDERS.add(o);
     }
 

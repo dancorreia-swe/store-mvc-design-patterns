@@ -16,7 +16,6 @@ public class Config {
         return instance;
     }
 
-    // Getters and setters
     public String getPersistence() {
         return persistence;
     }

@@ -1,6 +1,5 @@
 package com.example.store.model;
 
-import com.example.store.infra.Config;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +9,6 @@ public class Order {
     private List<Item> items = new ArrayList<>();
 
     public Order() {
-        System.out.println("Lendo config: " + Config.getInstance().getPersistence());
     }
 
     private Order(boolean addAutoItem) {
@@ -26,15 +24,11 @@ public class Order {
     public Order(String id) {
         this(true);
         this.id = id;
-
-        System.out.println("Criando pedido com id " + id);
     }
 
     public Order(String id, String customerId) {
         this(id);
         this.customerId = customerId;
-
-        System.out.println("Criando pedido completo");
     }
 
     public String getId() {
@@ -46,7 +40,13 @@ public class Order {
     }
 
     public List<Item> getItems() {
-        return items;
+        return new ArrayList<>(items);
+    }
+
+    public void addItem(Item item) {
+        if (item != null) {
+            this.items.add(item);
+        }
     }
 
     public static class Builder {

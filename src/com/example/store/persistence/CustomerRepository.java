@@ -31,6 +31,7 @@ public class CustomerRepository implements Repository {
 
     public void upsert(String id, String name) {
         connection.execute("UPSERT customer(id,name) VALUES('" + id + "','" + name + "')");
+        connection.execute("COMMIT;");
         CUSTOMERS.put(id, name);
         System.out.println("Cliente salvo: " + id + " -> " + name);
     }

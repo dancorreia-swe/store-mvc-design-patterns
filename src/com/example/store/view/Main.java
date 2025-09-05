@@ -84,7 +84,7 @@ public class Main {
         // — 7) Mais um controller só para "usar" recursos —
         ProductController outroPc = ProductController.getInstance();
         System.out.println("G) Outro controller (singleton): " + outroPc);
-        System.out.println("G) Same instance? " + (pc == outroPc));
+        System.out.println("G) Mesma instância? " + (pc == outroPc));
 
         System.out.println("Fim.");
     }

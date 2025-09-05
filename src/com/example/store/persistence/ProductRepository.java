@@ -34,6 +34,7 @@ public class ProductRepository implements Repository {
 
     public void saveName(String name) {
         connection.execute("INSERT INTO product(name) VALUES('" + name + "')");
+        connection.execute("COMMIT;");
         PRODUCTS.add(name);
     }
 }
