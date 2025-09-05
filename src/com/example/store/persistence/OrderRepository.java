@@ -30,9 +30,10 @@ public class OrderRepository implements Repository {
 
     public void save(Order o) {
         if (o != null && o.getItems().isEmpty()) {
+            System.out.println("Ordem sem itens - adicionando item de fallback no repository");
             Item auto = new Item();
             auto.setId("AUTO-ITEM");
-            auto.setDescription("Gerado no repository");
+            auto.setDescription("Gerado no repository como fallback");
             o.getItems().add(auto);
         }
 
