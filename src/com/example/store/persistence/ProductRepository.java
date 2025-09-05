@@ -11,7 +11,7 @@ public class ProductRepository {
     private final Object connection = ConnectionFactory.get();
 
     public ProductRepository() {
-        System.out.println("ProductRepository criado com modo: " + Config.instance.persistence);
+        System.out.println("ProductRepository criado com modo: " + Config.getInstance().getPersistence());
         if (PRODUCTS.isEmpty()) {
             PRODUCTS.add("DefaultProduct-A");
             PRODUCTS.add("DefaultProduct-B");

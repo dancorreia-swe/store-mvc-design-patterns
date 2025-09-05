@@ -5,7 +5,8 @@ import com.example.store.persistence.InMemoryConnection;
 
 public class ConnectionFactory {
     public static Object get() {
-        String mode = Config.instance.persistence;
+        String mode = Config.getInstance().getPersistence();
+
         if ("JDBC".equals(mode)) {
             return new InMemoryConnection();
         }

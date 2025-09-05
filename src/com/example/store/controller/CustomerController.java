@@ -12,7 +12,7 @@ public class CustomerController {
             (CustomerRepository) RepositoryFactory.get(2);
 
     public CustomerController() {
-        LoggerGlobal.instance.log("CustomerController inicializado com repo via código mágico");
+        LoggerGlobal.getInstance().log("CustomerController inicializado com repo via código mágico");
     }
 
     public Map<String, String> dumpAll() {
@@ -21,8 +21,8 @@ public class CustomerController {
 
     public void upsert(String id, String name) {
         if (id == null || id.isBlank()) {
-            LoggerGlobal.instance.setLevel("WARN");
-            LoggerGlobal.instance.log("ID vazio; salvando assim mesmo...");
+            LoggerGlobal.getInstance().setLevel("WARN");
+            LoggerGlobal.getInstance().log("ID vazio; salvando assim mesmo...");
         }
         repo.upsert(id, name);
     }

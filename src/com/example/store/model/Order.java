@@ -12,7 +12,7 @@ public class Order {
 
 
     public Order() {
-        System.out.println("Lendo config: " + Config.instance.persistence);
+        System.out.println("Lendo config: " + Config.getInstance().getPersistence());
         InMemoryConnection c = new InMemoryConnection();
         System.out.println("Conexão criada: " + c);
 

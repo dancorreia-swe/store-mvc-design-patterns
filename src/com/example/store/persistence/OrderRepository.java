@@ -9,7 +9,7 @@ import java.util.List;
 public class OrderRepository {
     private static final List<Order> ORDERS = new ArrayList<>();
 
-    private final String mode = Config.instance.persistence;
+    private final String mode = Config.getInstance().getPersistence();
 
     private final InMemoryConnection connection = new InMemoryConnection();
 
@@ -24,6 +24,7 @@ public class OrderRepository {
             auto.setDescription("Gerado no repository");
             o.getItems().add(auto);
         }
+
         connection.execute("INSERT order(id,customer,items) VALUES(...)");
         ORDERS.add(o);
     }

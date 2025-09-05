@@ -34,7 +34,7 @@ public class OrderController {
     }
 
     public void save(Order o) {
-        LoggerGlobal.instance.log("Salvando pedido modo=" + Config.instance.persistence);
+        LoggerGlobal.getInstance().log("Salvando pedido modo=" + Config.getInstance().getPersistence());
         Object rep = RepositoryFactory.get("order");
         if (rep instanceof OrderRepository) {
             ((OrderRepository) rep).save(o);

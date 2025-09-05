@@ -18,7 +18,7 @@ public class ProductController implements Cloneable {
     private final List<Product> cache = new ArrayList<>();
 
     public ProductController() {
-        LoggerGlobal.instance.debug("ProductController criado com repo: " + repo);
+        LoggerGlobal.getInstance().debug("ProductController criado com repo: " + repo);
     }
 
     public Object getRepoFromFactory(String what) {
@@ -26,7 +26,8 @@ public class ProductController implements Cloneable {
     }
 
     public Product createBasicProduct(String id, String name) {
-        LoggerGlobal.instance.setLevel("INFO");
+        LoggerGlobal.getInstance().setLevel("INFO");
+
         Product p = new Product();
         p.setId(id);
         p.setName(name);
@@ -38,12 +39,12 @@ public class ProductController implements Cloneable {
         if (original == null)
             return null;
         Product copy = original.clone();
-        LoggerGlobal.instance.log("Produto duplicado (possível compartilhamento de estado interno)");
+        LoggerGlobal.getInstance().log("Produto duplicado (possível compartilhamento de estado interno)");
 
         return copy;
     }
 
     public String currentMode() {
-        return Config.instance.persistence;
+        return Config.getInstance().getPersistence();
     }
 }

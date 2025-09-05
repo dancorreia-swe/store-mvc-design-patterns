@@ -34,17 +34,20 @@ public class Main {
                 " / " + System.identityHashCode(p2.getAttributes()));
 
         // — 2) Logger / níveis / side-effects —
-        LoggerGlobal.instance.debug("B) debug antes");
-        LoggerGlobal.instance.log("B) log (nível atual)");
+        LoggerGlobal.getInstance().setLevel("DEBUG");
 
+        LoggerGlobal.getInstance().debug("B) debug antes");
+        LoggerGlobal.getInstance().log("B) log (nível atual)");
+
+        // - Esse metódo troca o level para INFO
         pc.createBasicProduct("P-002", "Copo");
-        LoggerGlobal.instance.debug("B) debug depois");
+        LoggerGlobal.getInstance().debug("B) debug depois");
 
         // — 3) Config / ConnectionFactory / modo persistência —
         System.out.println("C) Modo atual (controller): " + pc.currentMode());
         System.out.println("C) ConnectionFactory.get() => " + ConnectionFactory.get().getClass().getSimpleName());
 
-        Config.instance.persistence = "JDBC";
+        Config.getInstance().setPersistence("JDBC");
         System.out.println("C) Modo depois de setar JDBC: " + pc.currentMode());
         System.out
                 .println("C) ConnectionFactory.get() (JDBC) => " + ConnectionFactory.get().getClass().getSimpleName());
