@@ -12,15 +12,23 @@ import java.util.List;
 
 public class ProductController implements Cloneable {
 
-    public static ProductController instance = new ProductController();
+    private static ProductController instance = null;
 
     private final ProductRepository repo = (ProductRepository) RepositoryFactory
             .createRepository(RepositoryType.PRODUCT);
 
     private final List<Product> cache = new ArrayList<>();
 
-    public ProductController() {
+    private ProductController() {
         LoggerGlobal.getInstance().debug("ProductController criado com repo: " + repo);
+    }
+
+    public static ProductController getInstance() {
+        if (instance == null) {
+            instance = new ProductController();
+        }
+
+        return instance;
     }
 
     public Product createBasicProduct(String id, String name) {

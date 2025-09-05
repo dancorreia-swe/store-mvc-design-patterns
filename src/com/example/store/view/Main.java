@@ -18,7 +18,7 @@ public class Main {
     public static void main(String[] args) {
 
         // — 1) Produto / cache / clone —
-        ProductController pc = new ProductController();
+        ProductController pc = ProductController.getInstance();
         Product p1 = pc.createBasicProduct("P-001", "Caneca");
         List<String> attrs = new ArrayList<>();
         attrs.add("ceramica");
@@ -81,9 +81,10 @@ public class Main {
         mapa.put("C-999", "PlaceHolder");
         System.out.println("F) Customers após alteração externa (size): " + cc.dumpAll().size());
 
-        // — 7) Mais um controller só para “usar” recursos —
-        ProductController outroPc = new ProductController();
-        System.out.println("G) Outro controller criado: " + outroPc);
+        // — 7) Mais um controller só para "usar" recursos —
+        ProductController outroPc = ProductController.getInstance();
+        System.out.println("G) Outro controller (singleton): " + outroPc);
+        System.out.println("G) Same instance? " + (pc == outroPc));
 
         System.out.println("Fim.");
     }

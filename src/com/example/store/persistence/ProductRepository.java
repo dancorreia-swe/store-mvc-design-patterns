@@ -29,7 +29,7 @@ public class ProductRepository implements Repository {
     }
 
     public List<String> findAllNames() {
-        return PRODUCTS;
+        return new java.util.ArrayList<>(PRODUCTS);
     }
 
     public void saveName(String name) {

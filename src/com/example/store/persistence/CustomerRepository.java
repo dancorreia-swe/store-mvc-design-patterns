@@ -26,7 +26,7 @@ public class CustomerRepository implements Repository {
     }
 
     public Map<String, String> allAsMap() {
-        return CUSTOMERS;
+        return new java.util.LinkedHashMap<>(CUSTOMERS);
     }
 
     public void upsert(String id, String name) {

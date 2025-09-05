@@ -42,6 +42,6 @@ public class OrderRepository implements Repository {
     }
 
     public List<Order> findAll() {
-        return ORDERS;
+        return new java.util.ArrayList<>(ORDERS);
     }
 }
