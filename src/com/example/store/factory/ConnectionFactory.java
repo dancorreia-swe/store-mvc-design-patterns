@@ -31,8 +31,8 @@ public class ConnectionFactory {
     }
 
     public static Connection get() {
-        String mode = Config.getInstance().getPersistence();
-        ConnectionType type = ConnectionType.fromString(mode);
+        Config.PersistenceMode mode = Config.getInstance().getPersistenceMode();
+        ConnectionType type = ConnectionType.fromString(mode.getValue());
 
         return createConnection(type);
     }

@@ -48,7 +48,7 @@ public class Main {
         System.out.println("C) Modo atual (controller): " + pc.currentMode());
         System.out.println("C) ConnectionFactory.get() => " + ConnectionFactory.get().getClass().getSimpleName());
 
-        Config.getInstance().setPersistence("JDBC");
+        Config.getInstance().setPersistence(Config.PersistenceMode.JDBC);
         System.out.println("C) Modo depois de setar JDBC: " + pc.currentMode());
         System.out
                 .println("C) ConnectionFactory.get() (JDBC) => " + ConnectionFactory.get().getClass().getSimpleName());
@@ -58,9 +58,12 @@ public class Main {
         Repository customerRepo = RepositoryFactory.createRepository(RepositoryFactory.RepositoryType.CUSTOMER);
         Repository orderRepo = RepositoryFactory.createRepository("order");
 
-        System.out.println("D) Product Repository: " + productRepo.getClass().getSimpleName() + " (Type: " + productRepo.getType() + ")");
-        System.out.println("D) Customer Repository: " + customerRepo.getClass().getSimpleName() + " (Type: " + customerRepo.getType() + ")");
-        System.out.println("D) Order Repository: " + orderRepo.getClass().getSimpleName() + " (Type: " + orderRepo.getType() + ")");
+        System.out.println("D) Product Repository: " + productRepo.getClass().getSimpleName() + " (Type: "
+                + productRepo.getType() + ")");
+        System.out.println("D) Customer Repository: " + customerRepo.getClass().getSimpleName() + " (Type: "
+                + customerRepo.getType() + ")");
+        System.out.println("D) Order Repository: " + orderRepo.getClass().getSimpleName() + " (Type: "
+                + orderRepo.getType() + ")");
 
         // — 5) Orders / builder vs telescoping / itens “auto” —
         OrderController oc = new OrderController();
