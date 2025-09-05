@@ -5,12 +5,22 @@ import com.example.store.infra.Config;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductRepository {
+public class ProductRepository implements Repository {
     private static final List<String> PRODUCTS = new ArrayList<>();
 
-    private final Object connection = ConnectionFactory.get();
+    private final Connection connection = ConnectionFactory.get();
 
     public ProductRepository() {
+        initialize();
+    }
+
+    @Override
+    public String getType() {
+        return "PRODUCT";
+    }
+
+    @Override
+    public void initialize() {
         System.out.println("ProductRepository criado com modo: " + Config.getInstance().getPersistence());
         if (PRODUCTS.isEmpty()) {
             PRODUCTS.add("DefaultProduct-A");
@@ -23,9 +33,7 @@ public class ProductRepository {
     }
 
     public void saveName(String name) {
-        if (connection instanceof InMemoryConnection) {
-            ((InMemoryConnection) connection).execute("INSERT INTO product(name) VALUES('" + name + "')");
-        }
+        connection.execute("INSERT INTO product(name) VALUES('" + name + "')");
         PRODUCTS.add(name);
     }
 }

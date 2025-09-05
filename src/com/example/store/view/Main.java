@@ -9,6 +9,7 @@ import com.example.store.controller.ProductController;
 import com.example.store.controller.OrderController;
 import com.example.store.controller.CustomerController;
 import com.example.store.model.Order;
+import com.example.store.persistence.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,17 +53,14 @@ public class Main {
         System.out
                 .println("C) ConnectionFactory.get() (JDBC) => " + ConnectionFactory.get().getClass().getSimpleName());
 
-        // — 4) RepositoryFactory / códigos “mágicos” —
-        Object viaString = RepositoryFactory.get("product");
-        Object viaCodigo = RepositoryFactory.get(2);
+        // — 4) RepositoryFactory / Factory Method Pattern —
+        Repository productRepo = RepositoryFactory.createRepository(RepositoryFactory.RepositoryType.PRODUCT);
+        Repository customerRepo = RepositoryFactory.createRepository(RepositoryFactory.RepositoryType.CUSTOMER);
+        Repository orderRepo = RepositoryFactory.createRepository("order");
 
-        System.out
-                .println("D) Repo via string: " + (viaString == null ? "null" : viaString.getClass().getSimpleName()));
-        System.out
-                .println("D) Repo via código: " + (viaCodigo == null ? "null" : viaCodigo.getClass().getSimpleName()));
-
-        Object estranho = RepositoryFactory.get(99);
-        System.out.println("D) Factory(99): " + (estranho == null ? "null" : estranho.getClass().getSimpleName()));
+        System.out.println("D) Product Repository: " + productRepo.getClass().getSimpleName() + " (Type: " + productRepo.getType() + ")");
+        System.out.println("D) Customer Repository: " + customerRepo.getClass().getSimpleName() + " (Type: " + customerRepo.getType() + ")");
+        System.out.println("D) Order Repository: " + orderRepo.getClass().getSimpleName() + " (Type: " + orderRepo.getType() + ")");
 
         // — 5) Orders / builder vs telescoping / itens “auto” —
         OrderController oc = new OrderController();

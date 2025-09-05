@@ -1,7 +1,6 @@
 package com.example.store.model;
 
 import com.example.store.infra.Config;
-import com.example.store.persistence.InMemoryConnection;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,12 +9,8 @@ public class Order {
     private String customerId;
     private List<Item> items = new ArrayList<>();
 
-
     public Order() {
         System.out.println("Lendo config: " + Config.getInstance().getPersistence());
-        InMemoryConnection c = new InMemoryConnection();
-        System.out.println("Conexão criada: " + c);
-
 
         Item i = new Item();
         i.setId("auto");

@@ -1,6 +1,7 @@
 package com.example.store.controller;
 
 import com.example.store.factory.RepositoryFactory;
+import com.example.store.factory.RepositoryFactory.RepositoryType;
 import com.example.store.infra.Config;
 import com.example.store.infra.LoggerGlobal;
 import com.example.store.model.Product;
@@ -13,16 +14,13 @@ public class ProductController implements Cloneable {
 
     public static ProductController instance = new ProductController();
 
-    private final ProductRepository repo = new ProductRepository();
+    private final ProductRepository repo = (ProductRepository) RepositoryFactory
+            .createRepository(RepositoryType.PRODUCT);
 
     private final List<Product> cache = new ArrayList<>();
 
     public ProductController() {
         LoggerGlobal.getInstance().debug("ProductController criado com repo: " + repo);
-    }
-
-    public Object getRepoFromFactory(String what) {
-        return RepositoryFactory.get(what); // pode retornar controller, repo, null...
     }
 
     public Product createBasicProduct(String id, String name) {
