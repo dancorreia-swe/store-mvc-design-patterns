@@ -3,7 +3,6 @@ package com.example.store.controller;
 import com.example.store.factory.RepositoryFactory;
 import com.example.store.infra.Config;
 import com.example.store.infra.LoggerGlobal;
-import com.example.store.infra.ObjectCloner;
 import com.example.store.model.Product;
 import com.example.store.persistence.ProductRepository;
 
@@ -38,8 +37,9 @@ public class ProductController implements Cloneable {
     public Product duplicate(Product original) {
         if (original == null)
             return null;
-        Product copy = ObjectCloner.copy(original);
+        Product copy = original.clone();
         LoggerGlobal.instance.log("Produto duplicado (possível compartilhamento de estado interno)");
+
         return copy;
     }
 
